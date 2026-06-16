@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Prácticas Profesionales</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Control de Prácticas Profesionales</h1>
+
+        <form id="registroForm">
+
+            <input type="text" id="alumno" placeholder="Nombre del alumno" required>
+
+            <input type="text" id="matricula" placeholder="Matrícula" required>
+
+            <input type="text" id="escuela" placeholder="Escuela" required>
+
+            <input type="text" id="empresa" placeholder="Empresa" required>
+
+            <input type="date" id="fecha" required>
+
+            <label>Hora de entrada</label>
+            <input type="time" id="entrada" required>
+
+            <label>Hora de salida</label>
+            <input type="time" id="salida" required>
+
+            <textarea
+                id="actividad"
+                placeholder="Actividad realizada"
+                required>
+            </textarea>
+
+            <button type="submit">
+                Guardar Registro
+            </button>
+
+        </form>
+
+        <input
+    type="text"
+    id="buscador"
+    placeholder="Buscar por alumno o matrícula">
+
+        <hr>
+
+        <h2>Horas acumuladas</h2>
+
+        <h3 id="totalHoras">0 / 488 horas</h3>
+
+        <div class="barra">
+    <div id="progreso"></div>
+</div>
+
+<p id="porcentaje"></p>
+
+        <hr>
+
+        <h2>Historial</h2>
+
+        <div id="listaRegistros"></div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
