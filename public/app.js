@@ -164,20 +164,58 @@ async function eliminarRegistro(id) {
 
 async function editarRegistro(id) {
 
-    const nuevaActividad = prompt(
-        'Colocar actividad realizada:'
-    );
+    const alumno = prompt("Alumno:");
+    if (alumno === null) return;
 
-    if (!nuevaActividad) return;
+    const matricula = prompt("Matrícula:");
+    if (matricula === null) return;
+
+    const escuela = prompt("Escuela:");
+    if (escuela === null) return;
+
+    const empresa = prompt("Empresa:");
+    if (empresa === null) return;
+
+    const fecha = prompt("Fecha (YYYY-MM-DD):");
+    if (fecha === null) return;
+
+    const entrada = prompt("Hora de entrada:");
+    if (entrada === null) return;
+
+    const salida = prompt("Hora de salida:");
+    if (salida === null) return;
+
+    const actividad = prompt("Actividad:");
+    if (actividad === null) return;
+
+    const horaEntrada = new Date(`2000-01-01 ${entrada}`);
+    const horaSalida = new Date(`2000-01-01 ${salida}`);
+
+    const horas =
+        (horaSalida - horaEntrada) / (1000 * 60 * 60);
 
     await fetch(`/registros/${id}`, {
+
         method: 'PUT',
+
         headers: {
             'Content-Type': 'application/json'
         },
+
         body: JSON.stringify({
-            actividad: nuevaActividad
+
+            alumno,
+            matricula,
+            escuela,
+            empresa,
+            fecha,
+            entrada,
+            salida,
+            actividad,
+            horas
+
         })
+
     });
 
     cargarRegistros();
